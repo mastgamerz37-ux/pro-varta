@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Calls - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F9FAFB;
+            min-height: 100vh;
+        }
+        
+        .calls-header {
+            background: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            flex: 1;
+        }
+        
+        .new-call-btn {
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .calls-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .call-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .call-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .call-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .call-info {
+            flex: 1;
+        }
+        
+        .call-name {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+        
+        .call-details {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .call-type {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .call-type.incoming { color: #10B981; }
+        .call-type.outgoing { color: #6366F1; }
+        .call-type.missed { color: #EF4444; }
+        
+        .call-time {
+            color: #9CA3AF;
+        }
+        
+        .call-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .call-action-btn {
+            background: #F3F4F6;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .call-action-btn.voice { background: #EEF2FF; color: #6366F1; }
+        .call-action-btn.video { background: #FEE2E2; color: #EF4444; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .call-modal {
+            background: #1A1A1A;
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+        }
+        
+        .caller-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .caller-name {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .call-status {
+            color: #9CA3AF;
+            margin-bottom: 30px;
+        }
+        
+        .call-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .call-button {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .call-button.answer { background: #10B981; color: white; }
+        .call-button.decline { background: #EF4444; color: white; }
+        .call-button.end { background: #EF4444; color: white; }
+    </style>
+</head>
+<body>
+    <div class="calls-header">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <span class="header-title">Calls</span>
+        <button class="new-call-btn" onclick="startNewCall()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="calls-container" id="callsContainer">
+        <div style="text-align: center; color: #9CA3AF; padding: 40px;">Loading calls...</div>
+    </div>
+    
+    <div id="callModal" class="modal">
+        <div class="call-modal">
+            <div class="caller-avatar" id="callerAvatar">U</div>
+            <div class="caller-name" id="callerName">Calling...</div>
+            <div class="call-status" id="callStatus">Ringing...</div>
+            <div class="call-buttons">
+                <button class="call-button decline" onclick="endCall()">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="incomingCallModal" class="modal">
+        <div class="call-modal">
+            <div class="caller-avatar" id="incomingAvatar">U</div>
+            <div class="caller-name" id="incomingName">Incoming Call</div>
+            <div class="call-status">is calling you...</div>
+            <div class="call-buttons">
+                <button class="call-button decline" onclick="declineCall()">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <button class="call-button answer" onclick="answerCall()">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function loadCalls() {
+            const token = localStorage.getItem('varta_token');
+            try {
+                const response = await fetch('backend/api/calls/calls.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    renderCalls(data.calls);
+                }
+            } catch (error) {
+                document.getElementById('callsContainer').innerHTML = '<div style="text-align: center; color: #9CA3AF;">Failed to load calls</div>';
+            }
+        }
+        
+        function renderCalls(calls) {
+            const container = document.getElementById('callsContainer');
+            if (!calls || calls.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #9CA3AF; padding: 40px;">No calls yet</div>';
+                return;
+            }
+            
+            container.innerHTML = calls.map(call => `
+                <div class="call-card">
+                    <div class="call-avatar">${call.with_name ? call.with_name.charAt(0).toUpperCase() : 'U'}</div>
+                    <div class="call-info">
+                        <div class="call-name">${escapeHtml(call.with_name || 'Unknown User')}</div>
+                        <div class="call-details">
+                            <span class="call-type ${call.type === 'missed' ? 'missed' : (call.direction === 'outgoing' ? 'outgoing' : 'incoming')}">
+                                ${call.direction === 'outgoing' ? 
+                                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>' : 
+                                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>'
+                                }
+                                ${call.call_type === 'voice' ? 'Voice' : 'Video'} ${call.type === 'missed' ? '(Missed)' : ''}
+                            </span>
+                            <span class="call-time">${timeAgo(call.created_at)}</span>
+                        </div>
+                    </div>
+                    <div class="call-actions">
+                        <button class="call-action-btn voice" onclick="makeCall('${call.with_id}', 'voice')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </button>
+                        <button class="call-action-btn video" onclick="makeCall('${call.with_id}', 'video')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="6" width="16" height="12" rx="2"/>
+                                <path d="M22 6l-4 3.6v4.8L22 18V6z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function startNewCall() {
+            const roomId = prompt('Enter Room ID to call:');
+            if (roomId) {
+                makeCall(null, 'voice', roomId);
+            }
+        }
+        
+        async function makeCall(userId, type, roomId = null) {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/calls/calls.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'start',
+                    with_user: userId,
+                    call_type: type,
+                    room_id: roomId
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                showCallModal(data.call);
+            }
+        }
+        
+        function showCallModal(call) {
+            document.getElementById('callerAvatar').textContent = call.with_name?.charAt(0).toUpperCase() || 'U';
+            document.getElementById('callerName').textContent = call.with_name || 'Calling...';
+            document.getElementById('callModal').style.display = 'flex';
+            
+            // Simulate call ringing
+            setTimeout(() => {
+                document.getElementById('callStatus').textContent = 'No answer';
+                setTimeout(() => {
+                    document.getElementById('callModal').style.display = 'none';
+                    loadCalls();
+                }, 2000);
+            }, 8000);
+        }
+        
+        function endCall() {
+            document.getElementById('callModal').style.display = 'none';
+            loadCalls();
+        }
+        
+        function answerCall() {
+            document.getElementById('incomingCallModal').style.display = 'none';
+            alert('Call connected! (Demo)');
+            loadCalls();
+        }
+        
+        function declineCall() {
+            document.getElementById('incomingCallModal').style.display = 'none';
+            loadCalls();
+        }
+        
+        function timeAgo(timestamp) {
+            const seconds = Math.floor((new Date() - new Date(timestamp)) / 1000);
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+            return `${Math.floor(seconds / 86400)}d ago`;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        if (!localStorage.getItem('varta_token')) {
+            window.location.href = 'login.html';
+        } else {
+            loadCalls();
+            setInterval(loadCalls, 10000);
+        }
+    </script>
+</body>
+</html>

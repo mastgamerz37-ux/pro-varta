@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chat - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F3F4F6;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .room-id {
+            font-size: 11px;
+            color: #9CA3AF;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .message {
+            max-width: 75%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+        }
+
+        .message.received {
+            align-self: flex-start;
+        }
+
+        .message-bubble {
+            padding: 10px 14px;
+            border-radius: 20px;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.sent .message-bubble {
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received .message-bubble {
+            background: white;
+            color: #111827;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .message-sender {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6366F1;
+            margin-bottom: 2px;
+            margin-left: 12px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #9CA3AF;
+            margin-top: 4px;
+            margin-left: 12px;
+        }
+
+        .message.sent .message-time {
+            text-align: right;
+        }
+
+        .reply-preview {
+            background: #F3F4F6;
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 4px;
+            border-left: 3px solid #6366F1;
+            color: #6B7280;
+        }
+
+        .typing-indicator {
+            background: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            width: fit-content;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #9CA3AF;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        .chat-input-container {
+            background: white;
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 28px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .message-input:focus {
+            border-color: #6366F1;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .message-menu {
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .message.sent:hover .message-menu {
+            display: flex;
+            right: auto;
+            left: 100%;
+            margin-left: 8px;
+        }
+
+        .message.received:hover .message-menu {
+            display: flex;
+        }
+
+        .menu-item {
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-item:hover {
+            background: #F3F4F6;
+        }
+
+        .pinned-bar {
+            background: #FEF3C7;
+            padding: 8px 16px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #FDE68A;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            background: #F3F4F6;
+            color: #374151;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .message {
+                max-width: 85%;
+            }
+            .message-menu {
+                position: static;
+                transform: none;
+                display: flex;
+                gap: 4px;
+                background: transparent;
+                box-shadow: none;
+                margin-top: 4px;
+            }
+            .menu-item {
+                background: #F3F4F6;
+                border-radius: 16px;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-header">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <div class="room-info">
+            <div class="room-name" id="roomName">Loading...</div>
+            <div class="room-id" id="roomId"></div>
+        </div>
+        <div class="chat-actions">
+            <button class="action-btn" onclick="showRoomMenu()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="12" cy="5" r="1"/>
+                    <circle cx="12" cy="19" r="1"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="pinnedBar" class="pinned-bar" style="display: none;">
+        <span>📌 Pinned: <span id="pinnedText"></span></span>
+        <button onclick="unpinMessage()" style="background: none; border: none; cursor: pointer;">✕</button>
+    </div>
+
+    <div class="messages-container" id="messagesContainer">
+        <div class="typing-indicator" id="typingIndicator">
+            <span>Someone is typing</span>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    </div>
+
+    <div class="chat-input-container">
+        <input type="text" class="message-input" id="messageInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>Edit Message</h3>
+            <input type="text" id="editInput" class="modal-input">
+            <button class="btn-primary" onclick="saveEdit()">Save</button>
+            <button class="btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Reply Modal -->
+    <div id="replyModal" class="modal">
+        <div class="modal-content">
+            <h3>Reply to Message</h3>
+            <div id="replyPreview" style="background:#F3F4F6; padding:8px; border-radius:12px; font-size:12px; margin-bottom:12px;"></div>
+            <input type="text" id="replyInput" class="modal-input" placeholder="Your reply...">
+            <button class="btn-primary" onclick="sendReply()">Send Reply</button>
+            <button class="btn-secondary" onclick="closeModal('replyModal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Forward Modal -->
+    <div id="forwardModal" class="modal">
+        <div class="modal-content">
+            <h3>Forward to Room</h3>
+            <select id="roomSelect" class="modal-input">
+                <option>Loading rooms...</option>
+            </select>
+            <button class="btn-primary" onclick="forwardMessage()">Forward</button>
+            <button class="btn-secondary" onclick="closeModal('forwardModal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Room Menu Modal -->
+    <div id="roomMenuModal" class="modal">
+        <div class="modal-content">
+            <h3>Room Options</h3>
+            <button class="btn-secondary" onclick="clearChat()" style="width:100%; margin:5px 0;">Clear Chat</button>
+            <button class="btn-secondary" onclick="muteRoom()" style="width:100%; margin:5px 0;">Mute Room</button>
+            <button class="btn-secondary" onclick="leaveRoom()" style="width:100%; margin:5px 0; color:#EF4444;">Leave Room</button>
+            <button class="btn-secondary" onclick="closeModal('roomMenuModal')">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomId = urlParams.get('room');
+        let currentUserId = null;
+        let currentUserName = null;
+        let pollingInterval = null;
+        let typingTimeout = null;
+        let currentReplyTo = null;
+        let currentEditId = null;
+        let forwardMsgId = null;
+        let forwardMsgText = null;
+        let pinnedMessageId = null;
+
+        async function loadUserInfo() {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/user/profile.php', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await response.json();
+            if (data.success) {
+                currentUserId = data.user.id;
+                currentUserName = data.user.name;
+            }
+        }
+
+        async function loadRoomInfo() {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch(`backend/api/chat/room-info.php?room_id=${roomId}`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById('roomName').textContent = data.room.room_name;
+                document.getElementById('roomId').textContent = `ID: ${data.room.room_id}`;
+            }
+        }
+
+        async function loadMessages() {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch(`backend/api/chat/chat.php?room_id=${roomId}&action=get`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await response.json();
+            if (data.success) {
+                renderMessages(data.messages);
+                markAsSeen();
+            }
+        }
+
+        function renderMessages(messages) {
+            const container = document.getElementById('messagesContainer');
+            const oldScrollHeight = container.scrollHeight;
+            const wasAtBottom = container.scrollHeight - container.scrollTop <= container.clientHeight + 100;
+            
+            const typingIndicator = document.getElementById('typingIndicator');
+            const indicatorHtml = typingIndicator.outerHTML;
+            
+            container.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const isSent = msg.sender_id == currentUserId;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+                messageDiv.dataset.id = msg.id;
+                messageDiv.dataset.text = msg.message;
+                
+                let replyHtml = '';
+                if (msg.reply_to) {
+                    replyHtml = `<div class="reply-preview">↳ ${escapeHtml(msg.reply_to.substring(0, 60))}${msg.reply_to.length > 60 ? '...' : ''}</div>`;
+                }
+                
+                messageDiv.innerHTML = `
+                    ${!isSent ? `<div class="message-sender">${escapeHtml(msg.sender_name)}</div>` : ''}
+                    ${replyHtml}
+                    <div class="message-bubble">${escapeHtml(msg.message)}</div>
+                    <div class="message-time">${formatTime(msg.created_at)}</div>
+                    <div class="message-menu">
+                        <div class="menu-item" onclick="copyMessage('${msg.id}')">📋 Copy</div>
+                        <div class="menu-item" onclick="replyToMessage('${msg.id}', '${escapeHtml(msg.message).replace(/'/g, "\\'")}')">↩️ Reply</div>
+                        ${!isSent ? `<div class="menu-item" onclick="reportUser('${msg.sender_id}')">🚫 Report</div>` : ''}
+                        ${isSent ? `<div class="menu-item" onclick="editMessage('${msg.id}', '${escapeHtml(msg.message).replace(/'/g, "\\'")}')">✏️ Edit</div>` : ''}
+                        ${isSent ? `<div class="menu-item" onclick="deleteMessage('${msg.id}')">🗑️ Delete</div>` : ''}
+                        <div class="menu-item" onclick="forwardMessagePrompt('${msg.id}', '${escapeHtml(msg.message).replace(/'/g, "\\'")}')">↗️ Forward</div>
+                        ${pinnedMessageId === msg.id ? `<div class="menu-item" onclick="unpinMessage()">📌 Unpin</div>` : `<div class="menu-item" onclick="pinMessage('${msg.id}', '${escapeHtml(msg.message).replace(/'/g, "\\'")}')">📌 Pin</div>`}
+                    </div>
+                `;
+                container.appendChild(messageDiv);
+            });
+            
+            container.appendChild(typingIndicator);
+            
+            if (wasAtBottom) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            if (date.toDateString() === now.toDateString()) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            return date.toLocaleDateString();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'send',
+                    room_id: roomId,
+                    message: message,
+                    reply_to: currentReplyTo
+                })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                input.value = '';
+                currentReplyTo = null;
+                loadMessages();
+                stopTyping();
+            } else {
+                showToast(data.message, 'error');
+            }
+        }
+
+        function sendTypingIndicator() {
+            const token = localStorage.getItem('varta_token');
+            fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'typing',
+                    room_id: roomId,
+                    typing: true
+                })
+            });
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            } else {
+                sendTypingIndicator();
+                if (typingTimeout) clearTimeout(typingTimeout);
+                typingTimeout = setTimeout(stopTyping, 2000);
+            }
+        }
+
+        function stopTyping() {
+            const token = localStorage.getItem('varta_token');
+            fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'typing',
+                    room_id: roomId,
+                    typing: false
+                })
+            });
+        }
+
+        function checkTyping() {
+            const token = localStorage.getItem('varta_token');
+            fetch(`backend/api/chat/chat.php?room_id=${roomId}&action=typing_status`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            })
+            .then(res => res.json())
+            .then(data => {
+                const indicator = document.getElementById('typingIndicator');
+                if (data.typing && data.typing !== currentUserId) {
+                    indicator.style.display = 'flex';
+                } else {
+                    indicator.style.display = 'none';
+                }
+            });
+        }
+
+        async function deleteMessage(messageId) {
+            if (!confirm('Delete this message?')) return;
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'delete',
+                    message_id: messageId,
+                    room_id: roomId
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                loadMessages();
+                showToast('Message deleted', 'success');
+            }
+        }
+
+        function editMessage(id, text) {
+            currentEditId = id;
+            document.getElementById('editInput').value = text;
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        async function saveEdit() {
+            const newText = document.getElementById('editInput').value;
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'edit',
+                    message_id: currentEditId,
+                    message: newText
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                closeModal('editModal');
+                loadMessages();
+                showToast('Message edited', 'success');
+            }
+        }
+
+        function replyToMessage(id, text) {
+            currentReplyTo = id;
+            document.getElementById('replyPreview').innerHTML = `<strong>Replying to:</strong><br>${text.substring(0, 100)}`;
+            document.getElementById('replyModal').style.display = 'flex';
+        }
+
+        async function sendReply() {
+            const replyText = document.getElementById('replyInput').value;
+            if (!replyText) return;
+            
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'send',
+                    room_id: roomId,
+                    message: replyText,
+                    reply_to: currentReplyTo
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                closeModal('replyModal');
+                document.getElementById('replyInput').value = '';
+                currentReplyTo = null;
+                loadMessages();
+            }
+        }
+
+        function copyMessage(messageId) {
+            const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+            const text = messageDiv.dataset.text;
+            navigator.clipboard.writeText(text);
+            showToast('Copied to clipboard!', 'success');
+        }
+
+        async function forwardMessagePrompt(id, text) {
+            forwardMsgId = id;
+            forwardMsgText = text;
+            await loadUserRooms();
+            document.getElementById('forwardModal').style.display = 'flex';
+        }
+
+        async function loadUserRooms() {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/get-rooms.php', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await response.json();
+            if (data.success && data.rooms) {
+                const select = document.getElementById('roomSelect');
+                select.innerHTML = data.rooms.map(r => `<option value="${r.room_id}">${escapeHtml(r.room_name)} (${r.room_id})</option>`).join('');
+            }
+        }
+
+        async function forwardMessage() {
+            const targetRoom = document.getElementById('roomSelect').value;
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'send',
+                    room_id: targetRoom,
+                    message: forwardMsgText
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                closeModal('forwardModal');
+                showToast('Message forwarded!', 'success');
+            }
+        }
+
+        async function pinMessage(id, text) {
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'pin',
+                    room_id: roomId,
+                    message_id: id,
+                    message: text
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                pinnedMessageId = id;
+                document.getElementById('pinnedText').textContent = text.substring(0, 100);
+                document.getElementById('pinnedBar').style.display = 'flex';
+                showToast('Message pinned!', 'success');
+            }
+        }
+
+        async function unpinMessage() {
+            pinnedMessageId = null;
+            document.getElementById('pinnedBar').style.display = 'none';
+            showToast('Message unpinned', 'success');
+        }
+
+        async function clearChat() {
+            if (!confirm('Clear all messages in this room?')) return;
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'clear',
+                    room_id: roomId
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                loadMessages();
+                showToast('Chat cleared', 'success');
+            }
+            closeModal('roomMenuModal');
+        }
+
+        function muteRoom() {
+            showToast('Room muted', 'success');
+            closeModal('roomMenuModal');
+        }
+
+        async function leaveRoom() {
+            if (!confirm('Leave this room?')) return;
+            window.location.href = 'home.html';
+        }
+
+        async function markAsSeen() {
+            const token = localStorage.getItem('varta_token');
+            fetch('backend/api/chat/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    action: 'seen',
+                    room_id: roomId
+                })
+            });
+        }
+
+        async function reportUser(userId) {
+            const reason = prompt('Why are you reporting this user?');
+            if (!reason) return;
+            
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/user/report.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    reported_user: userId,
+                    reason: reason,
+                    room_id: roomId
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                showToast('User reported', 'success');
+            }
+        }
+
+        function showRoomMenu() {
+            document.getElementById('roomMenuModal').style.display = 'flex';
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        async function init() {
+            if (!localStorage.getItem('varta_token')) {
+                window.location.href = 'login.html';
+                return;
+            }
+            if (!roomId) {
+                window.location.href = 'home.html';
+                return;
+            }
+            await loadUserInfo();
+            await loadRoomInfo();
+            await loadMessages();
+            
+            pollingInterval = setInterval(() => {
+                loadMessages();
+                checkTyping();
+            }, 3000);
+        }
+
+        init();
+
+        window.addEventListener('beforeunload', () => {
+            if (pollingInterval) clearInterval(pollingInterval);
+        });
+    </script>
+</body>
+</html>

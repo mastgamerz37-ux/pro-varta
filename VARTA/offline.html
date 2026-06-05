@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Offline - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .offline-container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .illustration {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 32px;
+        }
+        
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        
+        .message {
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .game-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .game-canvas {
+            background: #F3F4F6;
+            border-radius: 20px;
+            margin: 16px 0;
+            cursor: pointer;
+            width: 100%;
+            height: auto;
+        }
+        
+        .score {
+            font-size: 14px;
+            color: #6B7280;
+            margin: 12px 0;
+        }
+        
+        .high-score {
+            font-size: 12px;
+            color: #6366F1;
+            font-weight: 600;
+        }
+        
+        .retry-btn {
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        
+        .retry-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .status-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FEE2E2;
+            color: #EF4444;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="status-badge" id="statusBadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="statusText">Offline</span>
+    </div>
+    
+    <div class="offline-container">
+        <div class="illustration">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="85" fill="#EEF2FF" stroke="#6366F1" stroke-width="3"/>
+                <path d="M70 120 L100 80 L130 120" stroke="#6366F1" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="80" cy="105" r="5" fill="#6366F1"/>
+                <circle cx="120" cy="105" r="5" fill="#6366F1"/>
+                <rect x="95" y="125" width="10" height="15" fill="#6366F1" rx="3"/>
+                <path d="M50 60 L60 50 M150 60 L140 50" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
+                <line x1="50" y1="155" x2="150" y2="155" stroke="#6366F1" stroke-width="3" stroke-dasharray="5,5"/>
+            </svg>
+        </div>
+        <h1 class="title">No Connection</h1>
+        <p class="message">You're offline. Play the runner game while waiting for connection to restore.</p>
+        
+        <div class="game-container">
+            <div class="game-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                    <path d="M12 2v4M12 10v12M4 6h16"/>
+                </svg>
+                Mini Runner
+            </div>
+            <canvas id="gameCanvas" class="game-canvas" width="320" height="200"></canvas>
+            <div class="score">Score: <span id="score">0</span></div>
+            <div class="high-score">High Score: <span id="highScore">0</span></div>
+        </div>
+        
+        <button class="retry-btn" id="retryBtn" onclick="checkConnection()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="display: inline; margin-right: 8px;">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Try to Reconnect
+        </button>
+    </div>
+    
+    <script>
+        // Game variables
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let score = 0;
+        let highScore = localStorage.getItem('offline_highscore') || 0;
+        let gameRunning = true;
+        let player = { x: 50, y: 160, width: 20, height: 20, jumping: false, velocity: 0, gravity: 0.8 };
+        let obstacles = [];
+        let frameCount = 0;
+        
+        document.getElementById('highScore').textContent = highScore;
+        
+        function jump() {
+            if (!player.jumping) {
+                player.jumping = true;
+                player.velocity = -12;
+            }
+        }
+        
+        function updateGame() {
+            if (!gameRunning) return;
+            
+            // Update player
+            if (player.jumping) {
+                player.velocity += player.gravity;
+                player.y += player.velocity;
+                
+                if (player.y >= 160) {
+                    player.y = 160;
+                    player.jumping = false;
+                    player.velocity = 0;
+                }
+            }
+            
+            // Spawn obstacles
+            if (frameCount % 60 === 0 && Math.random() < 0.5) {
+                obstacles.push({ x: canvas.width, y: 165, width: 15, height: 15 });
+            }
+            
+            // Update obstacles
+            for (let i = 0; i < obstacles.length; i++) {
+                obstacles[i].x -= 5;
+                if (obstacles[i].x + obstacles[i].width < 0) {
+                    obstacles.splice(i, 1);
+                    score++;
+                    document.getElementById('score').textContent = score;
+                    i--;
+                }
+            }
+            
+            // Collision detection
+            for (let obstacle of obstacles) {
+                if (player.x < obstacle.x + obstacle.width &&
+                    player.x + player.width > obstacle.x &&
+                    player.y < obstacle.y + obstacle.height &&
+                    player.y + player.height > obstacle.y) {
+                    gameRunning = false;
+                    if (score > highScore) {
+                        highScore = score;
+                        localStorage.setItem('offline_highscore', highScore);
+                        document.getElementById('highScore').textContent = highScore;
+                    }
+                    alert('Game Over! Score: ' + score);
+                    resetGame();
+                }
+            }
+            
+            frameCount++;
+        }
+        
+        function resetGame() {
+            score = 0;
+            frameCount = 0;
+            obstacles = [];
+            player.y = 160;
+            player.jumping = false;
+            player.velocity = 0;
+            gameRunning = true;
+            document.getElementById('score').textContent = score;
+        }
+        
+        function draw() {
+            // Clear canvas
+            ctx.fillStyle = '#F3F4F6';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw ground
+            ctx.fillStyle = '#D1D5DB';
+            ctx.fillRect(0, 180, canvas.width, 20);
+            
+            // Draw player
+            ctx.fillStyle = '#6366F1';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(player.x + 5, player.y + 5, 5, 5);
+            ctx.fillRect(player.x + 12, player.y + 5, 5, 5);
+            
+            // Draw obstacles
+            ctx.fillStyle = '#EF4444';
+            for (let obstacle of obstacles) {
+                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+            }
+            
+            // Draw score
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 14px Inter';
+            ctx.fillText('Score: ' + score, 10, 25);
+        }
+        
+        function gameLoop() {
+            updateGame();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        canvas.addEventListener('click', () => {
+            if (gameRunning) {
+                jump();
+            } else {
+                resetGame();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && gameRunning) {
+                e.preventDefault();
+                jump();
+            } else if (e.code === 'Space' && !gameRunning) {
+                e.preventDefault();
+                resetGame();
+            }
+        });
+        
+        gameLoop();
+        
+        // Connection checking
+        function checkConnection() {
+            const statusText = document.getElementById('statusText');
+            const statusBadge = document.getElementById('statusBadge');
+            
+            if (navigator.onLine) {
+                statusText.textContent = 'Online';
+                statusBadge.style.background = '#D1FAE5';
+                statusBadge.style.color = '#10B981';
+                
+                // Check token and redirect
+                const token = localStorage.getItem('varta_token');
+                if (token) {
+                    window.location.href = 'home.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } else {
+                statusText.textContent = 'Still Offline';
+                statusBadge.style.background = '#FEE2E2';
+                statusBadge.style.color = '#EF4444';
+                setTimeout(() => {
+                    statusText.textContent = 'Offline';
+                }, 2000);
+            }
+        }
+        
+        window.addEventListener('online', () => {
+            setTimeout(() => {
+                window.location.reload();
+            }, 500);
+        });
+        
+        setInterval(() => {
+            if (navigator.onLine) {
+                const token = localStorage.getItem('varta_token');
+                if (token) {
+                    window.location.href = 'home.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

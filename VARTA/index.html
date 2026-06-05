@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="description" content="VARTA - Secure Premium Messaging Platform">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/logo.svg">
+    <title>VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .splash-container {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+            padding: 20px;
+        }
+        
+        .logo {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 24px;
+            animation: pulse 1.5s infinite;
+            cursor: pointer;
+        }
+        
+        .logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+        }
+        
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #818CF8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 8px;
+        }
+        
+        .tagline {
+            color: #9CA3AF;
+            margin-top: 12px;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 3px;
+            background: #F3F4F6;
+            border-radius: 3px;
+            margin: 30px auto 0;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #6366F1, #A5B4FC);
+            border-radius: 3px;
+            animation: loading 2s ease-out forwards;
+        }
+        
+        .status-text {
+            color: #D1D5DB;
+            font-size: 11px;
+            margin-top: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .version {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #E5E7EB;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .offline-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FEE2E2;
+            color: #EF4444;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            h1 {
+                font-size: 44px;
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-badge" id="offlineBadge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Offline</span>
+    </div>
+    
+    <div class="splash-container">
+        <div class="logo" id="logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="vGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#818CF8;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <polygon points="25,25 50,75 75,25" stroke="url(#vGrad)" stroke-width="8" stroke-linejoin="miter" fill="none"/>
+                <polygon points="35,32 50,62 65,32" stroke="#A5B4FC" stroke-width="2" stroke-linejoin="miter" fill="none" stroke-opacity="0.5"/>
+                <rect x="22" y="22" width="6" height="6" fill="#6366F1" opacity="0.3"/>
+                <rect x="72" y="22" width="6" height="6" fill="#6366F1" opacity="0.3"/>
+                <rect x="47" y="72" width="6" height="6" fill="#6366F1" opacity="0.3"/>
+            </svg>
+        </div>
+        <h1>VARTA</h1>
+        <p class="tagline">SECURE • PREMIUM • FAST</p>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <p class="status-text" id="statusText">Initializing...</p>
+        <div class="version">v1.0.0</div>
+    </div>
+
+    <script>
+        const API_BASE = 'backend/api';
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+        
+        // Check online status
+        function updateOnlineStatus() {
+            const offlineBadge = document.getElementById('offlineBadge');
+            const statusText = document.getElementById('statusText');
+            
+            if (!navigator.onLine) {
+                offlineBadge.style.display = 'flex';
+                statusText.textContent = 'No internet connection. Waiting...';
+            } else {
+                offlineBadge.style.display = 'none';
+            }
+        }
+        
+        window.addEventListener('online', () => {
+            updateOnlineStatus();
+            if (navigator.onLine) {
+                checkTokenAndRedirect();
+            }
+        });
+        
+        window.addEventListener('offline', updateOnlineStatus);
+        
+        // Secret admin access via logo clicks
+        const logoElement = document.getElementById('logo');
+        if (logoElement) {
+            logoElement.addEventListener('click', () => {
+                logoClickCount++;
+                
+                if (logoClickTimer) {
+                    clearTimeout(logoClickTimer);
+                }
+                
+                logoClickTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 1000);
+                
+                if (logoClickCount >= 5) {
+                    showAdminAccessPopup();
+                    logoClickCount = 0;
+                }
+            });
+        }
+        
+        function showAdminAccessPopup() {
+            const accessCode = prompt('Enter Admin Access Code:');
+            
+            if (accessCode === 'anshu7440') {
+                const adminToken = btoa('admin_' + Date.now() + '_' + Math.random());
+                localStorage.setItem('varta_admin_token', adminToken);
+                localStorage.setItem('varta_admin_access', 'granted');
+                
+                const statusText = document.getElementById('statusText');
+                statusText.textContent = 'Admin access granted. Redirecting...';
+                
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1000);
+            } else if (accessCode !== null && accessCode !== '') {
+                alert('Access Denied! Invalid admin code.');
+            }
+        }
+        
+        // PWA installation prompt
+        let deferredPrompt = null;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            const statusText = document.getElementById('statusText');
+            statusText.innerHTML = 'Install VARTA app available';
+            
+            setTimeout(() => {
+                if (deferredPrompt) {
+                    statusText.textContent = 'Tap to install VARTA';
+                }
+            }, 3000);
+        });
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator && navigator.onLine) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+        
+        // Check if user is logged in with valid token
+        async function checkTokenAndRedirect() {
+            const token = localStorage.getItem('varta_token');
+            const statusText = document.getElementById('statusText');
+            
+            // Check if offline
+            if (!navigator.onLine) {
+                statusText.textContent = 'Offline mode. Using cached data...';
+                const cachedUser = localStorage.getItem('varta_current_user');
+                if (cachedUser && token) {
+                    setTimeout(() => {
+                        window.location.href = 'home.html';
+                    }, 1500);
+                } else {
+                    setTimeout(() => {
+                        window.location.href = 'offline.html';
+                    }, 1500);
+                }
+                return;
+            }
+            
+            if (!token) {
+                statusText.textContent = 'No session found. Redirecting...';
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            try {
+                statusText.textContent = 'Validating your session...';
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch(`${API_BASE}/auth/check-token.php`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.user) {
+                    const user = data.user;
+                    localStorage.setItem('varta_current_user', JSON.stringify(user));
+                    
+                    statusText.textContent = `Welcome back, ${user.name}!`;
+                    
+                    setTimeout(() => {
+                        window.location.href = 'home.html';
+                    }, 800);
+                } else {
+                    localStorage.removeItem('varta_token');
+                    localStorage.removeItem('varta_current_user');
+                    statusText.textContent = 'Session expired. Please login again.';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.error('Token validation error:', error);
+                
+                if (error.name === 'AbortError') {
+                    statusText.textContent = 'Request timeout. Using cached session...';
+                    const cachedUser = localStorage.getItem('varta_current_user');
+                    
+                    if (cachedUser && token) {
+                        setTimeout(() => {
+                            window.location.href = 'home.html';
+                        }, 1000);
+                    } else {
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 1500);
+                    }
+                } else {
+                    statusText.textContent = 'Connection issue. Redirecting...';
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            }
+        }
+        
+        // Preload critical assets
+        function preloadAssets() {
+            const assets = [
+                'style.css',
+                'app.js',
+                'assets/logo.svg',
+                'assets/default-avatar.svg',
+                'assets/verified.svg'
+            ];
+            
+            assets.forEach(asset => {
+                const link = document.createElement('link');
+                link.rel = 'preload';
+                link.as = asset.endsWith('.css') ? 'style' : (asset.endsWith('.js') ? 'script' : 'image');
+                link.href = asset;
+                document.head.appendChild(link);
+            });
+        }
+        
+        // Initialize splash screen
+        let progress = 0;
+        const statusMessages = [
+            'Initializing...',
+            'Loading modules...',
+            'Checking connection...',
+            'Verifying session...',
+            'Almost ready...'
+        ];
+        
+        let msgIndex = 0;
+        const statusInterval = setInterval(() => {
+            if (msgIndex < statusMessages.length - 1) {
+                msgIndex++;
+                const statusText = document.getElementById('statusText');
+                if (statusText && statusText.textContent !== 'No session found. Redirecting...') {
+                    statusText.textContent = statusMessages[msgIndex];
+                }
+            }
+        }, 600);
+        
+        // Start the app
+        preloadAssets();
+        updateOnlineStatus();
+        
+        setTimeout(() => {
+            clearInterval(statusInterval);
+            checkTokenAndRedirect();
+        }, 2000);
+    </script>
+</body>
+</html>

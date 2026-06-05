@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>About - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F9FAFB;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin: 40px 0 32px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 16px;
+        }
+        
+        .app-name {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .version {
+            color: #9CA3AF;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-text {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: #EEF2FF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        .feature-name {
+            font-weight: 600;
+            color: #111827;
+            font-size: 14px;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+        
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            cursor: pointer;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        
+        .link-item:last-child {
+            border-bottom: none;
+        }
+        
+        .link-text {
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 32px 20px;
+            color: #9CA3AF;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="window.location.href='settings.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <span class="header-title">About VARTA</span>
+    </div>
+    
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="25,25 50,75 75,25" stroke="#6366F1" stroke-width="8" stroke-linejoin="miter" fill="none"/>
+                    <polygon points="35,32 50,62 65,32" stroke="#A5B4FC" stroke-width="2" stroke-linejoin="miter" fill="none"/>
+                </svg>
+            </div>
+            <h1 class="app-name">VARTA</h1>
+            <div class="version">Version 1.0.0</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                About VARTA
+            </div>
+            <p class="card-text">VARTA is a secure, premium messaging platform designed for fast and private communication. Create rooms, share stories, make calls, and stay connected with your community.</p>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                    <path d="M20 12v10H4V12M12 2v8m0 0l-3-3m3 3l3-3"/>
+                </svg>
+                Features
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-name">Room-Based Chat</div>
+                        <div class="feature-desc">Create or join rooms with unique IDs</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                            <path d="M20 12v10H4V12M12 2v8m0 0l-3-3m3 3l3-3"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-name">Stories</div>
+                        <div class="feature-desc">Share moments that disappear in 24h</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-name">Voice & Video Calls</div>
+                        <div class="feature-desc">High-quality calls with logs</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 12l3 3 6-6"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-name">Verified Badges</div>
+                        <div class="feature-desc">Blue tick verification system</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                Links
+            </div>
+            <div class="link-item" onclick="window.location.href='privacy_policy.html'">
+                <span class="link-text">Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+            <div class="link-item" onclick="window.location.href='terms.html'">
+                <span class="link-text">Terms of Service</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+            <div class="link-item" onclick="location.href='mailto:support@varta.com'">
+                <span class="link-text">Contact Support</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 VARTA. All rights reserved.</p>
+            <p style="margin-top: 8px;">Made with passion for secure communication</p>
+        </div>
+    </div>
+    
+    <script>
+        if (!localStorage.getItem('varta_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

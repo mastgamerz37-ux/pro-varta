@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Settings - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F9FAFB;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            flex: 1;
+        }
+
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            padding: 16px 20px;
+            background: #F8FAFC;
+            font-weight: 600;
+            color: #6366F1;
+            font-size: 13px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .setting-item {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #F1F5F9;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-item:hover {
+            background: #F8FAFC;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-name {
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .setting-desc {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: #CBD5E1;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #6366F1;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(22px);
+        }
+
+        .select-value {
+            color: #9CA3AF;
+            font-size: 13px;
+        }
+
+        .danger-text {
+            color: #EF4444;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 16px;
+        }
+
+        .language-option {
+            padding: 14px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .language-option:hover {
+            background: #F3F4F6;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: #F3F4F6;
+            color: #374151;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .toast-error {
+            background: #EF4444;
+            color: white;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <span class="header-title">Settings</span>
+    </div>
+
+    <div class="settings-container">
+        <div class="settings-section">
+            <div class="section-header">Appearance</div>
+            <div class="setting-item" onclick="toggleDarkMode()">
+                <div class="setting-info">
+                    <div class="setting-name">Dark Mode</div>
+                    <div class="setting-desc">Switch between light and dark theme</div>
+                </div>
+                <div class="toggle-switch" id="darkModeToggle">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-header">Preferences</div>
+            <div class="setting-item" onclick="showLanguageModal()">
+                <div class="setting-info">
+                    <div class="setting-name">Language</div>
+                    <div class="setting-desc">Choose your preferred language</div>
+                </div>
+                <div class="select-value" id="selectedLanguage">English</div>
+            </div>
+            <div class="setting-item" onclick="showNotificationSettings()">
+                <div class="setting-info">
+                    <div class="setting-name">Notifications</div>
+                    <div class="setting-desc">Manage notification preferences</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-header">Data & Storage</div>
+            <div class="setting-item" onclick="clearCache()">
+                <div class="setting-info">
+                    <div class="setting-name">Clear Cache</div>
+                    <div class="setting-desc">Free up storage space</div>
+                </div>
+                <div class="select-value" id="cacheSize">Calculating...</div>
+            </div>
+            <div class="setting-item" onclick="clearAllChats()">
+                <div class="setting-info">
+                    <div class="setting-name">Clear All Chats</div>
+                    <div class="setting-desc">Delete all chat history</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2">
+                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-header">Privacy & Security</div>
+            <div class="setting-item" onclick="changePassword()">
+                <div class="setting-info">
+                    <div class="setting-name">Change Password</div>
+                    <div class="setting-desc">Update your password</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-header">Support</div>
+            <div class="setting-item" onclick="reportBug()">
+                <div class="setting-info">
+                    <div class="setting-name">Report a Bug</div>
+                    <div class="setting-desc">Help us improve VARTA</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+            <div class="setting-item" onclick="window.location.href='about.html'">
+                <div class="setting-info">
+                    <div class="setting-name">About VARTA</div>
+                    <div class="setting-desc">Version 1.0.0</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="setting-item" onclick="logout()">
+                <div class="setting-info">
+                    <div class="setting-name danger-text">Logout</div>
+                    <div class="setting-desc">Sign out of your account</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Modal -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <h3>Select Language</h3>
+            <div class="language-option" onclick="setLanguage('English')">English</div>
+            <div class="language-option" onclick="setLanguage('Spanish')">Español</div>
+            <div class="language-option" onclick="setLanguage('French')">Français</div>
+            <div class="language-option" onclick="setLanguage('Hindi')">हिन्दी</div>
+            <button class="btn-secondary" onclick="closeModal('languageModal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>Change Password</h3>
+            <input type="password" id="oldPassword" class="modal-input" placeholder="Current Password" style="width:100%; padding:12px; margin:8px 0; border:1px solid #E5E7EB; border-radius:12px;">
+            <input type="password" id="newPassword" class="modal-input" placeholder="New Password" style="width:100%; padding:12px; margin:8px 0; border:1px solid #E5E7EB; border-radius:12px;">
+            <input type="password" id="confirmPassword" class="modal-input" placeholder="Confirm New Password" style="width:100%; padding:12px; margin:8px 0; border:1px solid #E5E7EB; border-radius:12px;">
+            <button class="btn-primary" onclick="updatePassword()">Update Password</button>
+            <button class="btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function toggleDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            toggle.classList.toggle('active');
+            const isDark = toggle.classList.contains('active');
+            localStorage.setItem('varta_dark_mode', isDark);
+            if (isDark) {
+                document.body.style.background = '#111827';
+                document.body.style.color = 'white';
+            } else {
+                document.body.style.background = '#F9FAFB';
+                document.body.style.color = '#111827';
+            }
+        }
+
+        function showLanguageModal() {
+            document.getElementById('languageModal').style.display = 'flex';
+        }
+
+        function setLanguage(lang) {
+            document.getElementById('selectedLanguage').textContent = lang;
+            localStorage.setItem('varta_language', lang);
+            closeModal('languageModal');
+            showToast(`Language changed to ${lang}`, 'success');
+        }
+
+        function showNotificationSettings() {
+            if (Notification.permission === 'default') {
+                Notification.requestPermission().then(perm => {
+                    showToast(perm === 'granted' ? 'Notifications enabled' : 'Notifications blocked', 'success');
+                });
+            } else if (Notification.permission === 'granted') {
+                showToast('Notifications are enabled', 'success');
+            } else {
+                showToast('Please enable notifications in browser settings', 'error');
+            }
+        }
+
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(keys => {
+                    keys.forEach(key => caches.delete(key));
+                });
+            }
+            localStorage.removeItem('varta_cached_data');
+            showToast('Cache cleared successfully!', 'success');
+            document.getElementById('cacheSize').textContent = '0 KB';
+        }
+
+        function clearAllChats() {
+            if (confirm('Delete all chat history? This cannot be undone.')) {
+                const token = localStorage.getItem('varta_token');
+                fetch('backend/api/chat/clear-all.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                }).then(() => showToast('All chats cleared', 'success'));
+            }
+        }
+
+        function changePassword() {
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+
+        async function updatePassword() {
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            if (newPassword.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/user/change-password.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ old_password: oldPassword, new_password: newPassword })
+            });
+            const data = await response.json();
+            if (data.success) {
+                showToast('Password updated!', 'success');
+                closeModal('passwordModal');
+                document.getElementById('oldPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+            } else {
+                showToast(data.message, 'error');
+            }
+        }
+
+        function reportBug() {
+            const bug = prompt('Describe the bug you encountered:');
+            if (bug) {
+                const token = localStorage.getItem('varta_token');
+                fetch('backend/api/user/report-bug.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({ bug: bug })
+                }).then(() => showToast('Bug reported! Thanks for helping', 'success'));
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        async function logout() {
+            const token = localStorage.getItem('varta_token');
+            await fetch('backend/api/auth/logout.php', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+
+        function calculateCacheSize() {
+            if ('caches' in window) {
+                let total = 0;
+                caches.keys().then(keys => {
+                    keys.forEach(key => {
+                        caches.open(key).then(cache => {
+                            cache.keys().then(requests => {
+                                total += requests.length * 1024;
+                                document.getElementById('cacheSize').textContent = total > 1024 ? (total/1024).toFixed(1) + ' KB' : total + ' B';
+                            });
+                        });
+                    });
+                });
+            } else {
+                document.getElementById('cacheSize').textContent = 'N/A';
+            }
+        }
+
+        if (!localStorage.getItem('varta_token')) {
+            window.location.href = 'login.html';
+        }
+
+        const savedDarkMode = localStorage.getItem('varta_dark_mode') === 'true';
+        if (savedDarkMode) {
+            document.getElementById('darkModeToggle').classList.add('active');
+            document.body.style.background = '#111827';
+        }
+
+        const savedLang = localStorage.getItem('varta_language');
+        if (savedLang) {
+            document.getElementById('selectedLanguage').textContent = savedLang;
+        }
+
+        calculateCacheSize();
+    </script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Stories - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+        }
+        
+        .stories-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            flex: 1;
+        }
+        
+        .add-story-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .stories-container {
+            padding: 80px 20px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .story-card {
+            background: #1A1A1A;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .story-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .story-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .story-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .story-info {
+            flex: 1;
+        }
+        
+        .story-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+        
+        .story-time {
+            font-size: 11px;
+            color: #9CA3AF;
+        }
+        
+        .story-content {
+            padding: 0 16px 16px;
+            color: white;
+        }
+        
+        .story-text {
+            background: rgba(255,255,255,0.1);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .story-reactions {
+            padding: 12px 16px;
+            display: flex;
+            gap: 16px;
+            border-top: 1px solid #2A2A2A;
+        }
+        
+        .reaction-btn {
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: black;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .story-viewer {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .story-viewer-content {
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .close-viewer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .add-story-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1A1A1A;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 200;
+        }
+        
+        .add-story-modal.show {
+            transform: translateY(0);
+        }
+        
+        .story-input {
+            width: 100%;
+            padding: 14px;
+            background: #2A2A2A;
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 16px 0;
+        }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="stories-header">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <span class="header-title">Stories</span>
+        <button class="add-story-btn" onclick="showAddStory()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="stories-container" id="storiesContainer">
+        <div style="text-align: center; color: #6B7280; padding: 40px;">Loading stories...</div>
+    </div>
+    
+    <div id="storyViewer" class="modal">
+        <button class="close-viewer" onclick="closeStoryViewer()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="story-viewer" id="storyViewerContent"></div>
+    </div>
+    
+    <div id="addStoryModal" class="add-story-modal">
+        <h3 style="color: white; margin-bottom: 16px;">Add Story</h3>
+        <textarea id="storyText" class="story-input" rows="3" placeholder="What's on your mind?"></textarea>
+        <button class="btn-primary" onclick="postStory()">Post Story</button>
+        <button class="btn-primary" onclick="closeAddStory()" style="background: #2A2A2A; margin-top: 8px;">Cancel</button>
+    </div>
+    
+    <script>
+        let currentUser = null;
+        
+        async function loadStories() {
+            const token = localStorage.getItem('varta_token');
+            try {
+                const response = await fetch('backend/api/stories/stories.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    renderStories(data.stories);
+                }
+            } catch (error) {
+                document.getElementById('storiesContainer').innerHTML = '<div style="text-align: center; color: #6B7280;">Failed to load stories</div>';
+            }
+        }
+        
+        function renderStories(stories) {
+            const container = document.getElementById('storiesContainer');
+            if (!stories || stories.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #6B7280; padding: 40px;">No stories yet. Tap + to add one!</div>';
+                return;
+            }
+            
+            container.innerHTML = stories.map(story => `
+                <div class="story-card" onclick="viewStory('${story.id}')">
+                    <div class="story-header">
+                        <div class="story-avatar">${story.user_name ? story.user_name.charAt(0).toUpperCase() : 'U'}</div>
+                        <div class="story-info">
+                            <div class="story-name">${escapeHtml(story.user_name)}</div>
+                            <div class="story-time">${timeAgo(story.created_at)}</div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        ${story.type === 'image' ? 
+                            `<img src="${story.content}" class="story-image" onerror="this.style.display='none'">` : 
+                            `<div class="story-text">${escapeHtml(story.content)}</div>`
+                        }
+                    </div>
+                    <div class="story-reactions">
+                        <button class="reaction-btn" onclick="event.stopPropagation(); reactToStory('${story.id}', 'like')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            ${story.likes || 0}
+                        </button>
+                        <button class="reaction-btn" onclick="event.stopPropagation(); viewStoryViews('${story.id}')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            ${story.views || 0}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function viewStory(storyId) {
+            // Mark as viewed
+            fetch('backend/api/stories/stories.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('varta_token')
+                },
+                body: JSON.stringify({ action: 'view', story_id: storyId })
+            });
+            // Open viewer
+            window.location.href = `story-viewer.html?id=${storyId}`;
+        }
+        
+        function reactToStory(storyId, type) {
+            fetch('backend/api/stories/stories.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('varta_token')
+                },
+                body: JSON.stringify({ action: 'react', story_id: storyId, reaction: type })
+            }).then(() => loadStories());
+        }
+        
+        function showAddStory() {
+            document.getElementById('addStoryModal').classList.add('show');
+        }
+        
+        function closeAddStory() {
+            document.getElementById('addStoryModal').classList.remove('show');
+            document.getElementById('storyText').value = '';
+        }
+        
+        async function postStory() {
+            const content = document.getElementById('storyText').value;
+            if (!content.trim()) return;
+            
+            const token = localStorage.getItem('varta_token');
+            const response = await fetch('backend/api/stories/stories.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ action: 'add', content: content, type: 'text' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                closeAddStory();
+                loadStories();
+            }
+        }
+        
+        function timeAgo(timestamp) {
+            const seconds = Math.floor((new Date() - new Date(timestamp)) / 1000);
+            if (seconds < 60) return `${seconds}s ago`;
+            if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+            return `${Math.floor(seconds / 86400)}d ago`;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        if (!localStorage.getItem('varta_token')) {
+            window.location.href = 'login.html';
+        } else {
+            loadStories();
+            setInterval(loadStories, 10000);
+        }
+    </script>
+</body>
+</html>

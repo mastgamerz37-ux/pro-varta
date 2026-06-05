@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Profile - VARTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F9FAFB;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            flex: 1;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            transition: transform 0.2s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-text {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 0;
+            background: #6366F1;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .profile-bio {
+            color: #4B5563;
+            font-size: 14px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 20px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #6366F1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #9CA3AF;
+            margin-top: 4px;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #EEF2FF;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366F1;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        .last-seen {
+            text-align: center;
+            font-size: 12px;
+            color: #9CA3AF;
+            margin-top: 20px;
+            padding: 16px;
+        }
+
+        .admin-trigger {
+            text-align: center;
+            font-size: 10px;
+            color: #D1D5DB;
+            margin-top: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .toast-error {
+            background: #EF4444;
+            color: white;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <span class="header-title">Profile</span>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="avatar-container" id="avatarClick">
+                <div class="avatar">
+                    <span class="avatar-text" id="avatarText">U</span>
+                </div>
+                <div class="verified-badge" id="verifiedBadge" style="display: none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 12l3 3 6-6"/>
+                    </svg>
+                </div>
+            </div>
+            <h2 class="profile-name" id="profileName">Loading...</h2>
+            <div class="profile-email" id="profileEmail">loading@email.com</div>
+            <div class="profile-bio" id="profileBio">Hey there! I'm using VARTA</div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-value" id="roomsCreated">0</div>
+                <div class="stat-label">Rooms Created</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="roomsJoined">0</div>
+                <div class="stat-label">Rooms Joined</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="messagesCount">0</div>
+                <div class="stat-label">Messages</div>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="card" onclick="window.location.href='profile-edit.html'">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/>
+                        <polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Edit Profile</div>
+                    <div class="card-desc">Change name, bio, or avatar</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+
+            <div class="card" id="verifyRequestCard" onclick="requestVerification()">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 12l3 3 6-6"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Verification Request</div>
+                    <div class="card-desc">Apply for blue tick verification</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+
+            <div class="card" onclick="window.location.href='settings.html'">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Settings</div>
+                    <div class="card-desc">Appearance, notifications, privacy</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+
+            <div class="card" onclick="window.location.href='about.html'">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">About VARTA</div>
+                    <div class="card-desc">Version 1.0.0</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+
+            <div class="card" onclick="logout()">
+                <div class="card-icon" style="background: #FEE2E2; color: #EF4444;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Logout</div>
+                    <div class="card-desc">Sign out of your account</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="last-seen" id="lastSeen">Last seen: Just now</div>
+        <div class="admin-trigger" id="adminTrigger">VARTA v1.0.0</div>
+    </div>
+
+    <script>
+        let avatarClickCount = 0;
+        let avatarClickTimer = null;
+
+        document.getElementById('avatarClick').addEventListener('click', () => {
+            avatarClickCount++;
+            clearTimeout(avatarClickTimer);
+            avatarClickTimer = setTimeout(() => { avatarClickCount = 0; }, 1000);
+            if (avatarClickCount >= 7) {
+                const code = prompt('Enter Admin Access Code:');
+                if (code === 'anshu7440') {
+                    localStorage.setItem('varta_admin_token', 'admin_' + Date.now());
+                    window.location.href = 'admin.html';
+                } else if (code) {
+                    showToast('Access Denied!', 'error');
+                }
+                avatarClickCount = 0;
+            }
+        });
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        async function loadProfile() {
+            const token = localStorage.getItem('varta_token');
+            try {
+                const response = await fetch('backend/api/user/profile.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const user = data.user;
+                    document.getElementById('profileName').textContent = user.name;
+                    document.getElementById('profileEmail').textContent = user.email;
+                    document.getElementById('profileBio').textContent = user.bio || 'Hey there! I\'m using VARTA';
+                    document.getElementById('avatarText').textContent = (user.name || 'U').charAt(0).toUpperCase();
+                    document.getElementById('roomsCreated').textContent = user.stats?.rooms_created || 0;
+                    document.getElementById('roomsJoined').textContent = user.stats?.rooms_joined || 0;
+                    document.getElementById('messagesCount').textContent = user.stats?.messages || 0;
+                    
+                    if (user.verified) {
+                        document.getElementById('verifiedBadge').style.display = 'flex';
+                        document.getElementById('verifyRequestCard').style.opacity = '0.5';
+                    }
+                    
+                    const lastSeen = new Date(user.last_seen);
+                    const now = new Date();
+                    const diff = Math.floor((now - lastSeen) / 60000);
+                    if (diff < 1) {
+                        document.getElementById('lastSeen').textContent = 'Last seen: Just now';
+                    } else if (diff < 60) {
+                        document.getElementById('lastSeen').textContent = `Last seen: ${diff} minutes ago`;
+                    } else {
+                        document.getElementById('lastSeen').textContent = `Last seen: ${lastSeen.toLocaleDateString()}`;
+                    }
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                showToast('Failed to load profile', 'error');
+            }
+        }
+
+        async function requestVerification() {
+            const token = localStorage.getItem('varta_token');
+            try {
+                const response = await fetch('backend/api/user/request-verification.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Verification request submitted!', 'success');
+                } else {
+                    showToast(data.message, 'error');
+                }
+            } catch (error) {
+                showToast('Failed to submit request', 'error');
+            }
+        }
+
+        async function logout() {
+            const token = localStorage.getItem('varta_token');
+            await fetch('backend/api/auth/logout.php', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            localStorage.removeItem('varta_token');
+            localStorage.removeItem('varta_user');
+            localStorage.removeItem('varta_current_user');
+            window.location.href = 'login.html';
+        }
+
+        if (!localStorage.getItem('varta_token')) {
+            window.location.href = 'login.html';
+        } else {
+            loadProfile();
+        }
+    </script>
+</body>
+</html>
